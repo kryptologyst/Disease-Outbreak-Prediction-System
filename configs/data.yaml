@@ -1,0 +1,48 @@
+# Data configuration for disease outbreak prediction
+data:
+  # Dataset parameters
+  n_samples: 1000
+  test_size: 0.2
+  validation_size: 0.1
+  random_seed: 42
+  
+  # Feature parameters
+  features:
+    recent_case_rate:
+      mean: 20.0
+      std: 10.0
+      description: "Cases per 10,000 people in recent period"
+    
+    population_density:
+      mean: 3000.0
+      std: 1000.0
+      description: "People per square kilometer"
+    
+    mobility_index:
+      mean: 1.2
+      std: 0.4
+      description: "Average contacts per person per day"
+    
+    vaccination_rate:
+      min: 0.0
+      max: 1.0
+      description: "Proportion of population vaccinated (0-1 scale)"
+    
+    temp_anomaly:
+      mean: 0.5
+      std: 0.3
+      description: "Temperature deviation from normal in Celsius"
+  
+  # Outbreak criteria
+  outbreak_thresholds:
+    case_rate_threshold: 25.0
+    mobility_threshold: 1.5
+    vaccination_threshold: 0.4
+    density_threshold: 3500.0
+    temp_threshold: 0.6
+  
+  # Data paths
+  paths:
+    raw_data: "data/raw/outbreak_data.csv"
+    processed_data: "data/processed/outbreak_features.csv"
+    external_data: "data/external/"
